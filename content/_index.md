@@ -1,4 +1,4 @@
 ---
 title: "Paul V. Soriano"
 ---
-I design security architecture, run identity and access management programs, and write scripts for the jobs in between.
+I lead strategy and delivery for Managed Detection and Response at Motorola Solutions, supporting public safety customers. Before that I spent most of a decade designing security architecture, identity platforms and cloud environments.

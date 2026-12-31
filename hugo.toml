@@ -14,8 +14,8 @@ capitalizeListTitles = false
   tag = "tags"
 
 [params]
-  description = "Security architecture, identity and cloud."
-  tagline = "Security architect"
+  description = "Cyber product manager and security architect working in detection and response, identity and cloud."
+  tagline = "Cyber product manager and security architect"
   # Older posts live here until they are imported. Delete the line to remove the link.
   oldBlog = "https://pvsoriano.wordpress.com"
 
