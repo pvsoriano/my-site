@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article>
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Section "blog" }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>
+    {{ else }}
+    {{ with .Description }}<p class="summary">{{ . }}</p>{{ end }}
+    {{ end }}
+    {{ with .Params.updated }}<p class="meta">Last updated {{ . }}</p>{{ end }}
+    {{ with .Params.tech }}<p class="meta">{{ delimit . ", " }}</p>{{ end }}
+  </header>
+  {{ with .Params.photo }}{{ with resources.Get . }}{{ with .Resize "400x q85" }}
+  <img class="photo" src="{{ .RelPermalink }}" width="200" height="200" alt="Portrait of {{ site.Title }}">
+  {{ end }}{{ else }}{{ errorf "photo not found in assets/: %s" . }}{{ end }}{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  {{ with .Params.repo }}<p><a href="{{ . }}">View the code on GitHub</a></p>{{ end }}
+  {{ with .GetTerms "tags" }}
+  <p class="meta">Tagged {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+  {{ end }}
+</article>
+{{ end }}

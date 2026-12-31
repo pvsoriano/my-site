@@ -1,0 +1,6 @@
+{{ define "main" }}
+<header class="page-header"><h1>Posts tagged “{{ .Title }}”</h1></header>
+{{ $pager := .Paginate .RegularPages }}
+{{ partial "posts.html" $pager.Pages }}
+{{ partial "pager.html" $pager }}
+{{ end }}

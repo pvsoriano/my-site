@@ -1,0 +1,18 @@
+{{ define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="summary">{{ . }}</p>{{ end }}
+</header>
+{{ .Content }}
+{{ if eq .Section "projects" }}
+  {{ partial "projects.html" .RegularPages }}
+{{ else }}
+  {{ if .RegularPages }}
+    {{ partial "posts.html" .Paginator.Pages }}
+    {{ partial "pager.html" .Paginator }}
+  {{ else }}
+  <p>No posts here yet.</p>
+  {{ end }}
+  {{ if eq .Section "blog" }}{{ with .Site.Params.oldBlog }}<p>My older posts are on <a href="{{ . }}">WordPress</a>.</p>{{ end }}{{ end }}
+{{ end }}
+{{ end }}
