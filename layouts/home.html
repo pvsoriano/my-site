@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="intro">
+  <h1>{{ .Site.Params.tagline }}</h1>
+  <div class="lede">{{ .Content }}</div>
+</section>
+{{ with .Site.GetPage "/projects" }}
+<section>
+  <h2>{{ .Title }}</h2>
+  {{ partial "projects.html" (first 4 .RegularPages) }}
+  {{ if gt (len .RegularPages) 4 }}<p><a href="{{ .RelPermalink }}">All projects</a></p>{{ end }}
+</section>
+{{ end }}
+{{ with .Site.GetPage "/blog" }}{{ with .RegularPages }}
+<section>
+  <h2>Latest posts</h2>
+  {{ partial "posts.html" (first 5 .) }}
+</section>
+{{ end }}{{ end }}
+{{ end }}

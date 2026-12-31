@@ -1,0 +1,10 @@
+{{/* A project with no body text links straight to its repo; one with a write-up links to its page. */}}
+<ul class="projects">
+  {{ range . }}
+  <li>
+    <h3><a href="{{ if and .Params.repo (not .Content) }}{{ .Params.repo }}{{ else }}{{ .RelPermalink }}{{ end }}">{{ .LinkTitle }}</a></h3>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.tech }}<p class="meta">{{ delimit . ", " }}</p>{{ end }}
+  </li>
+  {{ end }}
+</ul>
